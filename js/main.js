@@ -50,20 +50,9 @@ document.querySelectorAll('[data-contact]').forEach(el => {
         sendBtn.disabled = false;
     };
 });
-// reveal on scroll + fade in/out between pages
+// reveal on scroll (page-to-page transitions are handled in CSS by @view-transition)
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { threshold: .15 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-requestAnimationFrame(() => document.body.classList.add('ready'));
-addEventListener('pageshow', e => e.persisted && document.body.classList.add('ready'));
-document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    // let the browser handle new-tab/new-window clicks, other sites, same-page anchors and downloads;
-    // and skip the fade delay entirely when the visitor prefers reduced motion
-    if (!a || a.target || a.hasAttribute('download') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0
-        || a.origin !== location.origin || a.pathname === location.pathname && a.hash
-        || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    e.preventDefault(); document.body.classList.add('leaving'); setTimeout(() => location.href = a.href, 300)
-});
 document.querySelectorAll('.slides').forEach(box => {
     const imgs = [...box.querySelectorAll('img')], dots = box.querySelector('.dots');
     // auto-advances unless reduced motion is on; pauses while hovered or keyboard-focused

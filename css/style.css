@@ -22,28 +22,21 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
-  overflow-x: clip
+  overflow-x: clip;
+  background: var(--paper)
 }
 
 body {
   font: 400 1.05rem/1.65 var(--body);
   color: var(--ink);
   background: var(--paper);
-  overflow-x: clip;
-  transition: opacity .4s
+  overflow-x: clip
 }
 
-/* the page fade only applies when the script is running (the "js" class is set in each page's head) */
-.js body {
-  opacity: 0
-}
-
-.js body.ready {
-  opacity: 1
-}
-
-.js body.leaving {
-  opacity: 0
+/* page changes: the browser cross-fades the old page into the new one (Chrome, Edge, Safari);
+   other browsers just switch instantly. No blank moment, no delay. */
+@view-transition {
+  navigation: auto
 }
 
 img {
@@ -637,10 +630,13 @@ footer .wrap {
     transition: none !important
   }
 
-  .js .reveal,
-  .js body {
+  .js .reveal {
     opacity: 1;
     transform: none
+  }
+
+  @view-transition {
+    navigation: none
   }
 
   .hero .name .ln,
