@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#161a18">
     <title>My Life | JT Zink</title>
     <meta name="description" content="Hockey, outdoor hobbies, and travel: life outside of engineering for JT Zink.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,51 +13,76 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
         rel="stylesheet">
-    <link rel="icon"
-        href="photos/JZlogo.webp">
+    <link rel="icon" href="photos/JZlogo.webp">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header></header>
-    <main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html">JT Zink</a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav">
+                <ul>
+                <li><a href="index.html">About Me</a></li>
+                <li><a href="my-life.html" aria-current="page">My Life</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li class="has-sub"><button class="sub-btn" aria-expanded="false">Portfolio</button>
+                    <ul class="sub">
+                        <li><a href="coursework.html">Coursework</a></li>
+                        <li><a href="personal-projects.html">Personal Projects</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
         <div class="wrap page-title">
-            <h1>My life</h1>
-            <p style="margin-top:1rem;max-width:none">Outside of my professional and academic life, I spend much of my
+            <h1>My Life</h1>
+            <p style="margin-top:1rem">Outside of my professional and academic life, I spend much of my
                 free time outdoors or picking up new hobbies.</p>
         </div>
         <div class="wrap">
             <div class="item split reveal">
                 <div>
-                    <h3>Hockey</h3>
+                    <h2 class="title">Hockey</h2>
                     <p>For most of my life, my main sport has been hockey. I have played on many teams in multiple
                         states, but I will always find time to be on the ice. Near the end of high school, I served as
                         both assistant captain and captain of the NM Ice Wolves in Albuquerque, New Mexico.</p>
                     <p>In addition to playing, I also had the opportunity to help coach the youth programs in Albuquerque 
                         for a few summers, in exchange for more ice time. Now, I play when I can and enjoy playing pond 
                         hockey during the winter.</p>
-                </div><img src="photos/PondHockey.jpg" alt="Pond hockey" loading="lazy">
+                </div><img width="1600" height="785" src="photos/PondHockey.jpg" alt="Pond hockey" fetchpriority="high">
             </div>
             <div class="item split flip reveal">
                 <div>
-                    <h3>Hobbies</h3>
+                    <h2 class="title">Hobbies</h2>
                     <p>Since moving back to Colorado for school, I have spent much more time finding new outdoor
                         hobbies. I have taken up fly fishing and downhill biking, and love to spend my free time on the
                         weekends playing pickleball or hiking.</p>
-                </div><img src="photos/PurgBike.JPG" alt="Downhill biking" loading="lazy">
+                </div><img width="1242" height="1245" src="photos/PurgBike.JPG" alt="Downhill biking" loading="lazy">
             </div>
             <div class="item split reveal">
                 <div>
-                    <h3>Travel</h3>
+                    <h2 class="title">Travel</h2>
                     <p>I have always loved to travel and have gotten the opportunity to travel to many fun and unique
                         places. Over this past summer, I was able to participate in a study abroad program to take
                         Thermodynamics in Rome, Italy. This was a very exciting adventure where I was able to learn
                         about other cultures, environments, and lifestyles while still taking classes.</p>
-                </div><img src="photos/TrestevereRiver.jpg" alt="Trastevere River in Rome, Italy" loading="lazy">
+                </div><img width="1600" height="1273" src="photos/TrestevereRiver.jpg" alt="Tiber River in Trastevere, Rome, Italy" loading="lazy">
             </div>
         </div>
     </main>
-    <footer></footer>
+    <footer>
+        <div class="wrap">
+            <div><strong>John (JT) Zink</strong><br>Mechanical Engineering, Colorado State University</div>
+            <div><a href="tel:9707599800">970-759-9800</a><br><a href="mailto:jtzink@outlook.com">jtzink@outlook.com</a></div>
+            <div>&copy; <span data-year>2026</span> JT Zink</div>
+        </div>
+    </footer>
     <script src="js/main.js"></script>
 </body>
 

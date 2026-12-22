@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#161a18">
     <title>Coursework | JT Zink</title>
     <meta name="description" content="Mechatronics, materials, and manufacturing coursework projects by JT Zink.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,38 +13,59 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
         rel="stylesheet">
-    <link rel="icon"
-        href="photos/JZlogo.webp">
+    <link rel="icon" href="photos/JZlogo.webp">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header></header>
-    <main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html">JT Zink</a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav">
+                <ul>
+                    <li><a href="index.html">About Me</a></li>
+                    <li><a href="my-life.html">My Life</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li class="has-sub"><button class="sub-btn current" aria-expanded="false">Portfolio</button>
+                        <ul class="sub">
+                            <li><a href="coursework.html" aria-current="page">Coursework</a></li>
+                            <li><a href="personal-projects.html">Personal Projects</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
         <div class="wrap page-title">
             <h1>Coursework</h1>
-            <p style="margin-top:1rem;font-weight:700;max-width:none">My classes so far have included many interesting
+            <p style="margin-top:1rem;font-weight:700">My classes so far have included many interesting
                 and useful projects that have taught me new skills and lessons.</p>
-            <p style="max-width:none">In addition to the projects from the classes below, I have also finished many of
+            <p>I have finished many of
                 the major mechanical engineering courses, including Thermodynamics 1 and 2, Fluids, Machine Design, and
                 3D Modeling. I hope to add Dynamics of Machines, Heat and Mass Transfer, and Thermofluid Science Lab
-                next semester.</p>
+                next semester. Through these courses, I have worked on various projects that have enhanced my understanding
+                of engineering principles and applications that can be seen below.</p>
         </div>
 
         <div class="wrap">
             <h2 class="course">Mechatronics</h2>
         </div>
         <div class="wrap">
-            <div class="item split reveal"><img src="photos/BionicHand.jpg" alt="Bionic Hand" loading="lazy">
+            <div class="item split reveal" id="bionic-hand"><img width="1600" height="1275" src="photos/BionicHand.jpg"
+                    alt="Bionic Hand" fetchpriority="high">
                 <div>
                     <h3>Bionic Hand</h3>
-                    <p>Through Mechatronics 1 and 2, I have gotten exposure to many different electrical and control
-                        systems, as well as various components. Currently, in Mechatronics 2, my project team is working
-                        on creating a servo-controlled, 3D-printed hand that will actuate based on a glove the user is
-                        wearing. The hand will have an additional mode to automatically play rock, paper, scissors
-                        against the user, reading the user's hand position and comparing it to its own randomly
-                        generated position to decide a winner. This output will be displayed on an LCD mounted on the
-                        back of the hand.</p>
+                    <p>Through Mechatronics 1 and 2, I was exposed to many different electrical and control
+                        systems, as well as various components. My project team was able to create a 
+                        a servo-controlled, 3D-printed hand that actuates based on a glove the user is
+                        wearing. The hand has 2 additional modes to wave and automatically play rock, paper, scissors
+                        against the user, reading the user’s hand position and comparing it to its own randomly
+                        generated position to decide a winner. This output is displayed on an LCD mounted on the
+                        base of the hand assembly.</p>
                 </div>
             </div>
         </div>
@@ -51,11 +74,11 @@
             <h2 class="course">Materials</h2>
         </div>
         <div class="wrap">
-            <div class="item split flip reveal"><img src="photos/StressStrain.png" alt="Stress-Strain Results"
-                    loading="lazy">
+            <div class="item split flip reveal" id="composite-materials"><img width="1600" height="988"
+                    src="photos/StressStrain.png" alt="Stress-Strain Results" loading="lazy">
                 <div>
-                    <h3>Composite Materials</h3>
-                    <p>In my materials class, we covered and tested many different types of materials, as well as the
+                    <h3>Composite Material Fabrication</h3>
+                    <p>In materials class and lab, we covered and tested many different types of materials, as well as the
                         corrosion and wear they may experience over time. The lab for this course culminated in a
                         composite design challenge where we had to design and create a composite within the given
                         dimensions and compete with other students. My group created a layered composite using
@@ -70,11 +93,14 @@
             <h2 class="course">Manufacturing</h2>
         </div>
         <div class="wrap">
-            <div class="item split reveal"><img src="photos/ClockUnlit.jpg" alt="Machined clock, unlit"
-                    loading="lazy"><img src="photos/ClockLit.jpg" alt="Machined clock, lit" loading="lazy">
+            <div class="item split reveal" id="clock">
+                <div class="pair span"><img width="1600" height="1409" src="photos/ClockUnlit.jpg"
+                        alt="Machined clock, unlit" loading="lazy" style="--ratio:1600/1409"><img width="1600"
+                        height="1354" src="photos/ClockLit.jpg" alt="Machined clock, lit" loading="lazy"
+                        style="--ratio:1600/1354"></div>
                 <div class="span">
                     <h3>Clock</h3>
-                    <p>This assignment was one of the larger projects I got to take on in my manufacturing class. The
+                    <p>This assignment was one of the larger projects in my manufacturing class. The
                         objective was to use various mill and lathe techniques to build a clock with integrated pencil
                         holders on either side. This project emphasized metrology and tolerancing, showing how overly
                         tight tolerances make a part difficult to manufacture and overly loose tolerances cause improper
@@ -86,24 +112,25 @@
                         color to my project.</p>
                 </div>
             </div>
-            <div class="item split flip reveal"><img src="photos/Screwdrivers.jpeg" alt="Screwdriver set"
-                    loading="lazy">
+            <div class="item split flip reveal" id="screwdriver-set"><img width="1593" height="1600"
+                    src="photos/Screwdrivers.jpeg" alt="Screwdriver set" loading="lazy">
                 <div>
                     <h3>Screwdriver Set</h3>
                     <p>The goal of this assignment was to create an injection-molded Phillips head screwdriver and an
                         aluminum flathead screwdriver with a hardened steel shaft. It introduced heat treatment, flat
                         shank creation, CNC lathe operations, and safe handling of high-temperature metals and open
                         flames.</p>
-                    <p>Through this project, I also learned the fundamentals of injection molding, including the force
+                    <p>Through this project, I learned the fundamentals of injection molding, including the force
                         required to fill a mold, and why sharp edges should be avoided in molded designs.</p>
                 </div>
             </div>
-            <div class="item split reveal"><img src="photos/Coaster2.jpg" alt="CNC machined coaster" loading="lazy">
+            <div class="item split reveal" id="cnc-coaster"><img width="1600" height="1510" src="photos/Coaster2.jpg"
+                    alt="CNC machined coaster" loading="lazy">
                 <div>
                     <h3>CNC Coaster</h3>
                     <p>The coaster project for this course was used to demonstrate proficiency with CNC milling. I first
-                        completed Haas's online CNC training course, then an in-person practical exam. The exam was to
-                        check and set up the CNC mill and run the CNC code to make the coaster. By completing this, I
+                        completed Haas’s online CNC training course, then an in-person practical exam. The exam was to
+                        check and set up the CNC mill and run the code to make the coaster. By completing this, I
                         earned my Haas CNC mill certification.</p>
                     <p>This process gave me familiarity with common G- and M-codes, as well as a foundation in CNC
                         machining principles.</p>
@@ -111,7 +138,14 @@
             </div>
         </div>
     </main>
-    <footer></footer>
+    <footer>
+        <div class="wrap">
+            <div><strong>John (JT) Zink</strong><br>Mechanical Engineering, Colorado State University</div>
+            <div><a href="tel:9707599800">970-759-9800</a><br><a href="mailto:jtzink@outlook.com">jtzink@outlook.com</a>
+            </div>
+            <div>&copy; <span data-year>2026</span> JT Zink</div>
+        </div>
+    </footer>
     <script src="js/main.js"></script>
 </body>
 

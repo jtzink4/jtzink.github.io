@@ -5,6 +5,11 @@
   --brass: #c49a3a;
   --steel: #5d6661;
   --line: #d5d4cb;
+  --field: #fbfaf6;
+  --shade-strong: rgba(10, 20, 14, .88);
+  --shade-soft: rgba(10, 20, 14, .15);
+  --dot: rgba(243, 242, 236, .55);
+  --brass-deep: #d9b04f;
   --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --body: 'Barlow', system-ui, sans-serif
 }
@@ -16,27 +21,34 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px
+  scroll-padding-top: 72px;
+  overflow-x: clip
 }
 
 body {
   font: 400 1.05rem/1.65 var(--body);
   color: var(--ink);
   background: var(--paper);
-  opacity: 0;
+  overflow-x: clip;
   transition: opacity .4s
 }
 
-body.ready {
+/* the page fade only applies when the script is running (the "js" class is set in each page's head) */
+.js body {
+  opacity: 0
+}
+
+.js body.ready {
   opacity: 1
 }
 
-body.leaving {
+.js body.leaving {
   opacity: 0
 }
 
 img {
   max-width: 100%;
+  height: auto;
   display: block
 }
 
@@ -44,9 +56,62 @@ a {
   color: inherit
 }
 
+/* no double-tap zoom delay or grey tap flash on phones */
+a,
+button,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent
+}
+
+/* "Skip to content" link: hidden until a keyboard user tabs to it */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 30;
+  padding: .6rem 1rem;
+  background: var(--brass);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-120%)
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline-color: var(--ink)
+}
+
+/* keyboard focus ring: green on the light page, gold on dark areas, off-white over photos */
 :focus-visible {
-  outline: 3px solid var(--brass);
+  outline: 3px solid var(--green);
   outline-offset: 3px
+}
+
+header :focus-visible,
+footer :focus-visible,
+.dark :focus-visible,
+.hero :focus-visible,
+.btn-strip :focus-visible {
+  outline-color: var(--brass)
+}
+
+.slides :focus-visible {
+  outline-color: var(--paper)
+}
+
+/* browser surfaces in the site's colours */
+::selection {
+  background: var(--brass);
+  color: var(--ink)
+}
+
+html {
+  caret-color: var(--green);
+  scrollbar-color: var(--steel) var(--paper)
 }
 
 h1,
@@ -54,7 +119,10 @@ h2,
 h3 {
   font-family: var(--head);
   line-height: 1.05;
-  font-weight: 700
+  font-weight: 700;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0
 }
 
 h1 {
@@ -66,7 +134,8 @@ h2 {
   margin-bottom: 1rem
 }
 
-h3 {
+h3,
+h2.title {
   font-size: 1.7rem;
   margin-bottom: .4rem
 }
@@ -82,7 +151,7 @@ p {
 }
 
 section {
-  padding: 5rem 0
+  padding: clamp(4rem, 9vw, 7.5rem) 0
 }
 
 /* nav */
@@ -123,8 +192,41 @@ nav a {
 }
 
 nav a:hover,
-nav a[aria-current] {
+nav a[aria-current],
+.sub-btn:hover,
+.sub-btn.current {
   border-color: var(--brass)
+}
+
+.sub-btn {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font: inherit;
+  padding: .3rem 0;
+  cursor: pointer;
+  transition: border-color .2s
+}
+
+/* small caret after "Portfolio" */
+.sub-btn::after {
+  content: "";
+  display: inline-block;
+  margin-left: .4rem;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+  vertical-align: middle;
+  transition: transform .2s
+}
+
+.has-sub.open .sub-btn::after {
+  transform: rotate(180deg)
+}
+
+.sub li+li {
+  margin-top: .5rem
 }
 
 .has-sub {
@@ -143,7 +245,7 @@ nav a[aria-current] {
 }
 
 .has-sub:hover .sub,
-.has-sub:focus-within .sub {
+.has-sub.open .sub {
   display: block
 }
 
@@ -181,21 +283,29 @@ nav a[aria-current] {
     gap: 1rem
   }
 
+  /* on phones the dropdown opens only when "Portfolio" is tapped */
   .sub {
-    display: block;
     position: static;
     padding: .5rem 0 0 1rem
+  }
+
+  .has-sub:hover .sub {
+    display: none
+  }
+
+  .has-sub.open .sub {
+    display: block
   }
 }
 
 /* hero: one load sequence */
 .hero {
   position: relative;
-  min-height: 86vh;
+  min-height: 86svh;
   display: grid;
   align-items: end;
-  color: #fff;
-  background: #222 center/cover;
+  color: var(--paper);
+  background: var(--ink) center/cover;
   overflow: hidden;
   padding: 0
 }
@@ -204,7 +314,7 @@ nav a[aria-current] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 20, 14, .88), rgba(10, 20, 14, .15) 70%)
+  background: linear-gradient(to top, var(--shade-strong), var(--shade-soft) 70%)
 }
 
 .hero .wrap {
@@ -212,19 +322,18 @@ nav a[aria-current] {
   padding: 0 0 4rem
 }
 
-.hero .name span {
+.hero .name>span {
   display: block;
   overflow: hidden
 }
 
-.hero .name i {
+.hero .name .ln {
   display: block;
-  font-style: normal;
   transform: translateY(105%);
   animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards
 }
 
-.hero .name span:nth-child(2) i {
+.hero .name>span:nth-child(2) .ln {
   animation-delay: .15s
 }
 
@@ -246,7 +355,9 @@ nav a[aria-current] {
   bottom: 0;
   height: 5px;
   background: var(--brass);
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   animation: bar 1.2s .3s forwards
 }
 
@@ -264,7 +375,7 @@ nav a[aria-current] {
 
 @keyframes bar {
   to {
-    width: 100%
+    transform: none
   }
 }
 
@@ -283,9 +394,11 @@ nav a[aria-current] {
   font-size: 1rem
 }
 
+/* hover makes the gold button stronger (brighter fill), never weaker */
 .btn:hover {
-  background: transparent;
-  color: inherit
+  background: var(--brass-deep);
+  border-color: var(--brass-deep);
+  color: var(--ink)
 }
 
 .btn.alt {
@@ -295,18 +408,46 @@ nav a[aria-current] {
 }
 
 .btn.alt:hover {
-  background: #fff;
+  background: var(--paper);
+  border-color: var(--paper);
   color: var(--ink)
+}
+
+/* the contact form's send button while a message is sending */
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: .6;
+  cursor: not-allowed;
+  background: var(--brass);
+  color: var(--ink);
+  transform: none
+}
+
+/* pressed state for buttons, links and cards */
+.btn:active,
+.card:active,
+.sub-btn:active,
+.menu-btn:active,
+nav a:active,
+.dots button:active {
+  transform: translateY(1px)
 }
 
 .page-title {
   padding: 4.5rem 0 1rem
 }
 
+/* intro text under a page title, and the Skills text on Experience:
+   full content width, matching the Clock description on Coursework */
+.page-title:not(.center) p,
+.wide-text p {
+  max-width: none
+}
+
 /* layouts */
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center
 }
@@ -317,7 +458,7 @@ nav a[aria-current] {
 
 @media(max-width:760px) {
   .split {
-    grid-template-columns: 1fr
+    grid-template-columns: minmax(0, 1fr)
   }
 
   .split.flip>:first-child {
@@ -357,6 +498,61 @@ nav a[aria-current] {
   color: var(--green)
 }
 
+/* job title line under an employer name, and the results callout (Experience page) */
+.role {
+  margin-top: -.2rem;
+  font-weight: 600;
+  color: var(--steel)
+}
+
+.results {
+  margin: .5rem 0 0;
+  gap: 2rem
+}
+
+.results b {
+  font-size: 2.4rem
+}
+
+/* project cards on the home page */
+.projects {
+  padding-top: 0
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  background: var(--green);
+  color: var(--paper);
+  transition: transform .2s, background-color .2s, color .2s
+}
+
+/* every photo gets the same height; the whole image is scaled to fit (no cropping
+   or stretching) and any leftover width is left as empty space on the sides */
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: .6rem .6rem 0
+}
+
+.card span {
+  display: block;
+  padding: .8rem 1rem;
+  font: 700 1.35rem var(--head)
+}
+
+.card:hover {
+  background: var(--brass);
+  color: var(--ink)
+}
+
 /* form */
 form {
   display: grid;
@@ -387,14 +583,15 @@ input,
 textarea {
   font: inherit;
   padding: .7rem;
-  border: 2px solid var(--line);
-  background: #fff;
+  border: 2px solid var(--steel);
+  background: var(--field);
   color: var(--ink)
 }
 
-input:focus,
-textarea:focus {
-  border-color: var(--green)
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 0
 }
 
 textarea {
@@ -421,14 +618,14 @@ footer .wrap {
   gap: 1rem
 }
 
-/* scroll reveal (only on marked blocks) */
-.reveal {
+/* scroll reveal (only on marked blocks, and only when the script is running) */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity .7s, transform .7s
 }
 
-.reveal.in {
+.js .reveal.in {
   opacity: 1;
   transform: none
 }
@@ -440,14 +637,19 @@ footer .wrap {
     transition: none !important
   }
 
-  .reveal,
-  body {
+  .js .reveal,
+  .js body {
     opacity: 1;
     transform: none
   }
 
-  .hero .name i {
+  .hero .name .ln,
+  .skip {
     transform: none
+  }
+
+  .skip:not(:focus-visible) {
+    top: -100px
   }
 
   .hero .tag,
@@ -455,13 +657,18 @@ footer .wrap {
     opacity: 1
   }
 
-  .hero-bar {
-    width: 100%
+  .hero-bar,
+  .btn-strip::after {
+    transform: none
   }
 }
 
+/* links on the green band: off-white text (8.7:1) with a gold underline */
 .dark a {
-  color: var(--brass)
+  color: var(--paper);
+  text-decoration-color: var(--brass);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em
 }
 
 .split img.plain {
@@ -487,7 +694,7 @@ footer .wrap {
 
 @media(max-width:760px) {
   .hero {
-    min-height: 40vh;
+    min-height: 40svh;
     background-position: 60% center
   }
 
@@ -518,7 +725,9 @@ footer .wrap {
     left: 0;
     bottom: 0;
     height: 5px;
-    width: 0;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
     background: var(--brass);
     animation: bar 1.2s .3s forwards
   }
@@ -528,8 +737,41 @@ footer .wrap {
     margin: 0;
     padding: .7rem .3rem;
     text-align: center;
-    font-size: .95rem
+    font-size: .95rem;
+    white-space: nowrap
   }
+
+  /* without JavaScript the Menu button can't toggle, so show the menu open */
+  html:not(.js) .menu-btn {
+    display: none
+  }
+
+  html:not(.js) header .wrap {
+    height: auto;
+    padding: 1rem 0;
+    flex-wrap: wrap
+  }
+
+  html:not(.js) nav {
+    display: block;
+    position: static;
+    padding: 1rem 0 0
+  }
+
+  html:not(.js) .has-sub .sub {
+    display: block
+  }
+}
+
+@media(max-width:360px) {
+  .btn-strip .btn {
+    font-size: .85rem
+  }
+}
+
+/* without JavaScript, keyboard users can still open the dropdown by tabbing into it */
+html:not(.js) .has-sub:focus-within .sub {
+  display: block
 }
 
 .course {
@@ -539,6 +781,32 @@ footer .wrap {
 
 .span {
   grid-column: 1 / -1
+}
+
+/* side-by-side photos (the clock): each photo's width follows its own shape (--ratio = width/height),
+   so both end up exactly the same height with nothing cropped, stretched or padded */
+.pair {
+  display: flex;
+  gap: 3rem
+}
+
+.pair img {
+  flex: calc(var(--ratio)) 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--ratio)
+}
+
+@media(max-width:760px) {
+  .pair {
+    flex-direction: column;
+    gap: 1.5rem
+  }
+
+  .pair img {
+    flex: none;
+    width: 100%
+  }
 }
 
 .span p {
@@ -566,12 +834,20 @@ footer .wrap {
   height: 100%;
   object-fit: cover;
   border-bottom: 0;
-  opacity: 0;
   transition: opacity .8s
 }
 
-.slides img.on {
+/* with the script: cross-fade; without it: just show the first photo */
+.js .slides img {
+  opacity: 0
+}
+
+.js .slides img.on {
   opacity: 1
+}
+
+html:not(.js) .slides img:not(:first-child) {
+  display: none
 }
 
 .dots {
@@ -585,12 +861,12 @@ footer .wrap {
 }
 
 .dots button {
-  width: .75rem;
-  height: .75rem;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .55);
+  background: var(--dot);
   cursor: pointer
 }
 

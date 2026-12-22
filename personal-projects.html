@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#161a18">
     <title>Personal Projects | JT Zink</title>
     <meta name="description" content="Personal projects by JT Zink.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,59 +13,83 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
         rel="stylesheet">
-    <link rel="icon"
-        href="photos/JZlogo.webp">
+    <link rel="icon" href="photos/JZlogo.webp">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header></header>
-    <main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html">JT Zink</a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav">
+                <ul>
+                    <li><a href="index.html">About Me</a></li>
+                    <li><a href="my-life.html">My Life</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li class="has-sub"><button class="sub-btn current" aria-expanded="false">Portfolio</button>
+                        <ul class="sub">
+                            <li><a href="coursework.html">Coursework</a></li>
+                            <li><a href="personal-projects.html" aria-current="page">Personal Projects</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
         <div class="wrap page-title">
-            <h1>Personal projects</h1>
+            <h1>Personal Projects</h1>
             <p style="margin-top:1rem">Projects I have worked on outside of class and work.</p>
         </div>
         <div class="wrap">
-            <h2 class="course">VW Bug Restoration</h2>
+            <h2 class="course" id="vw-bug">VW Bug Restoration</h2>
             <div class="item split reveal">
                 <div class="slides">
-                    <img class="on" src="photos/BugChasis.jpg" alt="VW Bug chassis">
-                    <img src="photos/BlueBody.jpg" alt="1972 VW Bug with blue body" loading="lazy">
-                    <img src="photos/BlownEngine.jpg" alt="Blown VW engine" loading="lazy">
-                    <img src="photos/NewEngine.jpg" alt="Rebuilt VW engine" loading="lazy">
-                    <img src="photos/NewerBody.jpg" alt="VW Bug with newer body" loading="lazy">
-                    <img src="photos/1974bug.jpg" alt="Finished 1974 VW Bug" loading="lazy">
+                    <img width="1200" height="1600" class="on" src="photos/BugChasis.jpg" alt="VW Bug chassis">
+                    <img width="1600" height="1200" src="photos/BlueBody.jpg" alt="1972 VW Bug with blue body"
+                        loading="lazy">
+                    <img width="1200" height="1600" src="photos/BlownEngine.jpg" alt="Blown VW engine" loading="lazy">
+                    <img width="1200" height="1600" src="photos/NewEngine.jpg" alt="Rebuilt VW engine" loading="lazy">
+                    <img width="1200" height="1600" src="photos/NewerBody.jpg" alt="VW Bug with newer body"
+                        loading="lazy">
+                    <img width="1600" height="923" src="photos/1974bug.jpg" alt="Finished 1974 VW Bug" loading="lazy">
                     <div class="dots"></div>
                 </div>
                 <div>
-                    <p>Since sophomore year of high school, I have bought three VW Bugs and worked to restore or rebuild
+                    <p>Since sophomore year of high school, I have bought 3 VW Bugs and worked to restore or rebuild
                         them. The first needed a substantial amount of body and chassis work, which included replacing
                         the floor pans, redoing the wiring, and repairing body panels.</p>
                     <p>I treated the second as a restoration project and bought the third to help convert the first
-                        Bug's chassis into a Baja car. Later, a cracked rod in the Baja's engine broke through the case,
+                        Bug’s chassis into a Baja car. Later, a cracked rod in the Baja’s engine broke through the case,
                         so I tore the engine down and rebuilt it using a different case.</p>
+                    <p>This project provided me with valuable experience in troubleshooting, fabrication, problem-solving, 
+                        and planning.</p>
                 </div>
             </div>
 
-            <h2 class="course">Open-Wheel Off-Road Kart</h2>
-            <div class="item split flip reveal"><img src="photos/Fkart.png"
+            <h2 class="course" id="off-road-kart">Open-Wheel Off-Road Kart</h2>
+            <div class="item split flip reveal"><img width="1220" height="884" src="photos/Fkart.jpg"
                     alt="Open-wheel off-road kart SolidWorks model" loading="lazy">
                 <div>
                     <p>After the Bug restoration and Baja projects, I wanted to try to design a full-size, open-wheel,
                         off-road vehicle. The plan for this project was to use a CBR600 engine with drivetrain parts
-                        from a Mazda Miata to create an off-road-capable chassis. Unfortunately, I have not gotten to
-                        finish this project yet due to a lack of manufacturing tools and the projected cost. I plan to
+                        from a Mazda Miata to create an off-road-capable chassis. I have not 
+                        finished this project yet due to a lack of manufacturing tools and the projected cost. I plan to
                         return to this project next summer.</p>
                 </div>
             </div>
 
-            <h2 class="course">Honda XR100R</h2>
-            <div class="item split reveal"><img src="photos/100R.jpg" alt="Honda XR100R" loading="lazy">
+            <h2 class="course" id="xr100r">Honda XR100R</h2>
+            <div class="item split reveal"><img width="1440" height="1148" src="photos/100R.jpg" alt="Honda XR100R"
+                    loading="lazy">
                 <div>
-                    <p>After I got this bike, the engine would not idle and the carburetor had many issues. I was able
-                        to rebuild the carburetor and troubleshoot some of the other components to get it running well
+                    <p>The engine of this bike would not idle and the carburetor had many issues. I learned how to 
+                        rebuild the carburetor and troubleshoot some of the other components to get it running well
                         and consistently.</p>
-                    <p>This project also enables me to work on machinery at a ranch in Colorado, fixing broken equipment
+                    <p>This project gave me many mechanical skills and enabled me to work on machinery at a ranch in Colorado, fixing broken equipment
                         such as their four-wheelers, pumps, and generators.</p>
                 </div>
             </div>
@@ -76,7 +102,14 @@
             <br>
         </div>
     </main>
-    <footer></footer>
+    <footer>
+        <div class="wrap">
+            <div><strong>John (JT) Zink</strong><br>Mechanical Engineering, Colorado State University</div>
+            <div><a href="tel:9707599800">970-759-9800</a><br><a href="mailto:jtzink@outlook.com">jtzink@outlook.com</a>
+            </div>
+            <div>&copy; <span data-year>2026</span> JT Zink</div>
+        </div>
+    </footer>
     <script src="js/main.js"></script>
 </body>
 

@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#161a18">
     <title>Contact | JT Zink</title>
     <meta name="description" content="Contact JT Zink.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,10 +19,30 @@
 </head>
 
 <body>
-    <header></header>
-    <main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html">JT Zink</a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav">
+                <ul>
+                <li><a href="index.html">About Me</a></li>
+                <li><a href="my-life.html">My Life</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li class="has-sub"><button class="sub-btn" aria-expanded="false">Portfolio</button>
+                    <ul class="sub">
+                        <li><a href="coursework.html">Coursework</a></li>
+                        <li><a href="personal-projects.html">Personal Projects</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
         <div class="wrap center page-title">
-            <h1>Contact me</h1>
+            <h1>Contact Me</h1>
             <p style="margin-top:1rem">Reach out to me with any questions or opportunities!</p>
             <p>Phone: <a href="tel:9707599800">970-759-9800</a><br>Email: <a
                     href="mailto:jtzink@outlook.com">jtzink@outlook.com</a></p>
@@ -29,7 +51,13 @@
             <div data-contact></div>
         </div>
     </main>
-    <footer></footer>
+    <footer>
+        <div class="wrap">
+            <div><strong>John (JT) Zink</strong><br>Mechanical Engineering, Colorado State University</div>
+            <div><a href="tel:9707599800">970-759-9800</a><br><a href="mailto:jtzink@outlook.com">jtzink@outlook.com</a></div>
+            <div>&copy; <span data-year>2026</span> JT Zink</div>
+        </div>
+    </footer>
     <script src="js/main.js"></script>
 </body>
 

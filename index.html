@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#161a18">
     <title>About Me | JT Zink</title>
     <meta name="description" content="John (JT) Zink, mechanical engineering student at Colorado State University.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,46 +13,96 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap"
         rel="stylesheet">
-    <link rel="icon"
-        href="photos/JZlogo.webp">
+    <link rel="icon" href="photos/JZlogo.webp">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header></header>
-    <main>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html">JT Zink</a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav id="nav">
+                <ul>
+                    <li><a href="index.html" aria-current="page">About Me</a></li>
+                    <li><a href="my-life.html">My Life</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li class="has-sub"><button class="sub-btn" aria-expanded="false">Portfolio</button>
+                        <ul class="sub">
+                            <li><a href="coursework.html">Coursework</a></li>
+                            <li><a href="personal-projects.html">Personal Projects</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
         <div class="hero" style="background-image:url(photos/Tetons.jpg)">
             <div class="wrap">
-                <h1 class="name"><span><i>John Taylor</i></span><span><i>(JT) Zink</i></span></h1>
-                <p class="tag">Mechanical engineering student at Colorado State University</p>
-                <div class="btns"><a class="btn" href="my-life.html">My life</a><a class="btn alt"
-                        href="coursework.html">Coursework</a><a class="btn alt" href="portfolio.html">Portfolio</a>
+                <h1 class="name"><span><span class="ln">John Taylor</span></span><span><span class="ln">(JT)
+                            Zink</span></span></h1>
+                <p class="tag">Mechanical engineering student at Colorado State University,<br>graduating May
+                    2028</p>
+                <div class="btns"><a class="btn" href="photos/JT-Zink-Resume.pdf" target="_blank" rel="noopener">Resume
+                        (PDF)</a><a class="btn alt" href="my-life.html">My Life</a><a class="btn alt"
+                        href="experience.html">Experience</a>
                 </div>
             </div>
             <div class="hero-bar"></div>
         </div>
-        <div class="btn-strip"><a class="btn" href="my-life.html">My life</a><a class="btn alt"
-                href="coursework.html">Coursework</a><a class="btn alt" href="portfolio.html">Portfolio</a></div>
+        <div class="btn-strip"><a class="btn" href="photos/JT-Zink-Resume.pdf" target="_blank"
+                rel="noopener">Resume</a><a class="btn alt" href="my-life.html">My Life</a><a class="btn alt"
+                href="experience.html">Experience</a></div>
         <section>
             <div class="wrap split">
-                <img class="reveal plain" src="photos/CSU.webp" alt="Colorado State University">
+                <img width="1691" height="1218" class="reveal plain" src="photos/CSU.webp"
+                    alt="Colorado State University">
                 <div class="reveal">
-                    <h2>About me</h2>
-                    <p>I am a current undergraduate student at Colorado State University. I am in my third year as a
-                        mechanical engineering student with a concentration in aeronautics, and I am part of the CSU
-                        Honors Program.
-                        I have had some experience in the field through internship opportunities and both personal and
+                    <h2>About Me</h2>
+                    <p>I am currently a third year undergraduate Honors student at Colorado State University studying
+                        mechanical engineering with a concentration in aeronautics.
+
+                        I have experience in the field through internship opportunities and both personal and
                         academic projects.</p>
-                    <p>My main focus thus far has been gaining a basic understanding of engineering systems, programming
+                    <p>My main focus has been gaining a basic understanding of engineering systems, programming
                         languages, and hands-on skills such as lathe and mill work, engine rebuilds, and mechatronics
                         projects.</p>
+                </div>
+            </div>
+        </section>
+        <section class="projects">
+            <div class="wrap">
+                <hr class="rule" style="margin-bottom:3rem">
+                <h2 class="reveal">Key Projects</h2>
+                <div class="cards reveal">
+                    <a class="card" href="coursework.html#bionic-hand"><img width="502" height="400"
+                            src="photos/thumbs/BionicHand.jpg" alt="" loading="lazy"><span>Bionic Hand</span></a>
+                    <a class="card" href="coursework.html#composite-materials"><img width="640" height="395"
+                            src="photos/thumbs/StressStrain.jpg" alt="" loading="lazy"><span>Composite
+                            Materials</span></a>
+                    <a class="card" href="coursework.html#clock"><img width="473" height="400"
+                            src="photos/thumbs/ClockLit.jpg" alt="" loading="lazy"><span>Clock</span></a>
+                    <a class="card" href="coursework.html#screwdriver-set"><img width="398" height="400"
+                            src="photos/thumbs/Screwdrivers.jpg" alt="" loading="lazy"><span>Screwdriver Set</span></a>
+                    <a class="card" href="coursework.html#cnc-coaster"><img width="424" height="400"
+                            src="photos/thumbs/Coaster2.jpg" alt="" loading="lazy"><span>CNC Coaster</span></a>
+                    <a class="card" href="personal-projects.html#vw-bug"><img width="640" height="369"
+                            src="photos/thumbs/1974bug.jpg" alt="" loading="lazy"><span>VW Bug Restoration</span></a>
+                    <a class="card" href="personal-projects.html#off-road-kart"><img width="552" height="400"
+                            src="photos/thumbs/Fkart.jpg" alt="" loading="lazy"><span>Open-Wheel Off-Road
+                            Kart</span></a>
+                    <a class="card" href="personal-projects.html#xr100r"><img width="502" height="400"
+                            src="photos/thumbs/100R.jpg" alt="" loading="lazy"><span>Honda XR100R</span></a>
                 </div>
             </div>
         </section>
         <section class="dark" id="contact">
             <div class="wrap split" style="align-items:start">
                 <div class="reveal">
-                    <h2>Contact me</h2>
+                    <h2>Contact Me</h2>
                     <p>Reach out to me with any questions or opportunities!</p>
                     <p style="margin-top:2rem">Phone: <a href="tel:9707599800">970-759-9800</a><br>Email: <a
                             href="mailto:jtzink@outlook.com">jtzink@outlook.com</a></p>
@@ -61,7 +113,14 @@
             </div>
         </section>
     </main>
-    <footer></footer>
+    <footer>
+        <div class="wrap">
+            <div><strong>John (JT) Zink</strong><br>Mechanical Engineering, Colorado State University</div>
+            <div><a href="tel:9707599800">970-759-9800</a><br><a href="mailto:jtzink@outlook.com">jtzink@outlook.com</a>
+            </div>
+            <div>&copy; <span data-year>2026</span> JT Zink</div>
+        </div>
+    </footer>
     <script src="js/main.js"></script>
 </body>
 
